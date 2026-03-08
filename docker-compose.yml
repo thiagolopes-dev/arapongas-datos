@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  neo4j:
+    image: neo4j:latest
+    container_name: neo4j
+    ports:
+      - '7474:7474'
+      - '7687:7687'
+    environment:
+      NEO4J_AUTH: 'neo4j/password'  # Set a default username/password
+    volumes:
+      - neo4j_data:/data
+
+  fastapi:
+    image: tiangolo/uvicorn-gunicorn-fastapi:python3.8
+    container_name: fastapi
+    ports:
+      - '8000:80'
+    volumes:
+      - ./app:/app
+
+  frontend:
+    image: nginx:alpine
+    container_name: frontend
+    ports:
+      - '8080:80'
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+
+volumes:
+  neo4j_data:
