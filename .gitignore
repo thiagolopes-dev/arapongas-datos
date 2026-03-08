@@ -1,0 +1,29 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Distribution / packaging
+.Python
+build/
+dist/
+*.egg-info/
+
+# Logs
+logs/
+log/
+*.log
+
+# Virtual environments
+venv/
+ENV/
+.env
+
+# Node.js
+node_modules/
+
+# Docker
+*.dockerignore
+.Dockerfile
+
+# Data
+data/
